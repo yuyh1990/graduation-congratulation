@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>졸업 축하 영상 우체국</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* 졸업 축하 영상 우체국 – 크리스마스 웜톤 부스 웹앱 */
+:root{
+  --bg:#fbf3e6; --card:#fffaf2; --ink:#4a2e1f; --soft:#8a6a55; --line:#ead8c0;
+  --red:#c8453b; --red2:#a83a31; --green:#3f6b4a; --gold:#e0a63a; --shadow:0 6px 18px rgba(74,46,31,.12);
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans KR",system-ui,sans-serif;
+  background-image:radial-gradient(circle at 12% 8%,#f6e3c8 0 2px,transparent 3px),radial-gradient(circle at 70% 30%,#f6e3c8 0 2px,transparent 3px);
+  background-size:120px 120px,160px 160px;overflow-x:hidden}
+h1,h2,.jua{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;margin:0}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.1}
+h2{font-size:clamp(26px,4.5vw,36px);line-height:1.15;margin-bottom:6px}
+.screen{display:none;min-height:100vh;padding:max(20px,env(safe-area-inset-top)) 18px 32px;max-width:900px;margin:0 auto;flex-direction:column}
+.screen.on{display:flex}
+.sub{color:var(--soft);margin:4px 0 18px}
+.btn{appearance:none;border:0;border-radius:18px;padding:16px 22px;font:inherit;font-weight:800;font-size:19px;cursor:pointer;
+  background:var(--red);color:#fff;box-shadow:var(--shadow);min-height:56px}
+.btn:active{transform:scale(.98)}
+.btn.green{background:var(--green)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--line)}
+.btn.small{font-size:15px;padding:10px 14px;min-height:44px;border-radius:12px}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>.btn{flex:1 1 140px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.back{font-size:15px;padding:8px 14px;min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.pick{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:22px 18px;text-align:left;font:inherit;color:inherit;cursor:pointer;box-shadow:var(--shadow)}
+.pick b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:26px;margin:6px 0 2px}
+.pick .ic{font-size:40px;line-height:1}
+.pick small{color:var(--soft);font-size:15px}
+.pick.sel{border-color:var(--red);background:#fff3ea}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 18px;font:inherit;font-weight:800;font-size:18px;color:inherit;min-height:48px;cursor:pointer}
+.chip.sel{background:var(--green);border-color:var(--green);color:#fff}
+label.l{font-weight:800;display:block;margin-top:6px}
+input.t{width:100%;font:inherit;font-size:20px;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+input.t:focus{outline:3px solid var(--gold);outline-offset:1px}
+.notice{background:#fff;border:2px dashed var(--gold);border-radius:16px;padding:12px 16px;font-size:15px;color:var(--soft)}
+.err{color:var(--red2);font-weight:800;min-height:1.4em;margin:8px 0}
+.spacer{flex:1}
+</style>
+</head>
+<body>
+
+<!-- 시작 -->
+<section class="screen on" id="s-start">
+<style>
+.hero{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px}
+.env{width:min(320px,70vw);aspect-ratio:4/3;position:relative;margin-bottom:6px}
+.env svg{width:100%;height:100%}
+.hero .btn{font-size:24px;padding:20px 44px}
+.adminlink{align-self:center;margin-top:18px;font-size:14px;color:var(--soft);background:none;border:0;text-decoration:underline;min-height:44px;cursor:pointer}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+.env{animation:bob 3s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.env{animation:none}}
+</style>
+<div class="hero">
+  <div class="env" aria-hidden="true">
+    <svg viewBox="0 0 320 240">
+      <rect x="20" y="50" width="280" height="170" rx="16" fill="#fffaf2" stroke="#ead8c0" stroke-width="4"/>
+      <path d="M24 60 L160 150 L296 60" fill="none" stroke="#ead8c0" stroke-width="4"/>
+      <path d="M20 66 L160 158 L300 66 L300 60 Q300 50 290 50 L30 50 Q20 50 20 60Z" fill="#c8453b"/>
+      <circle cx="160" cy="150" r="26" fill="#a83a31"/>
+      <path d="M150 150 l7 8 l14-16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <rect x="226" y="160" width="54" height="44" rx="6" fill="#3f6b4a"/>
+      <path d="M253 168 l12 22 h-24z" fill="#e0a63a"/>
+      <circle cx="60" cy="30" r="4" fill="#e0a63a"/><circle cx="270" cy="22" r="3" fill="#e0a63a"/><circle cx="160" cy="16" r="5" fill="#e0a63a"/>
+    </svg>
+  </div>
+  <h1>졸업 축하<br>영상 우체국</h1>
+  <p class="sub" style="margin:0">6학년 형·언니·누나·오빠에게, 선생님께<br>영상 편지를 보내요 🎄</p>
+  <div class="notice" style="max-width:520px">찍은 영상은 <b>12월 30일 졸업식</b>에서 상영돼요. 학교 안에서만 찍어 주세요.</div>
+  <button class="btn" id="go-start">시작하기</button>
+</div>
+<button class="adminlink" id="go-admin">선생님 관리 화면</button>
+</section>
+
+<!-- 누구예요 -->
+<section class="screen" id="s-role">
+<div class="top"><button class="btn ghost back" data-go="s-start">← 처음으로</button></div>
+<h2>나는 누구예요?</h2>
+<p class="sub">하나를 골라 주세요.</p>
+<div class="grid">
+  <button class="pick" data-role="졸업생"><span class="ic">🎓</span><b>졸업생</b><small>6학년이에요</small></button>
+  <button class="pick" data-role="후배"><span class="ic">🧒</span><b>후배</b><small>1~5학년이에요</small></button>
+  <button class="pick" data-role="선생님"><span class="ic">🍎</span><b>선생님</b><small>교직원이에요</small></button>
+</div>
+</section>
+
+<!-- 정보 입력 -->
+<section class="screen" id="s-info">
+<div class="top"><button class="btn ghost back" data-go="s-role">← 뒤로</button></div>
+<h2 id="info-title">알려 주세요</h2>
+<p class="sub">편지 보내는 사람을 적어요.</p>
+<div id="f-grade"><label class="l">학년</label><div class="chips" id="grades"></div></div>
+<div id="f-cls"><label class="l">반</label><div class="chips" id="classes"></div></div>
+<label class="l" for="name">이름</label>
+<input class="t" id="name" autocomplete="off" maxlength="20" placeholder="이름을 적어요">
+<div class="row" id="f-group" style="margin-top:10px"><button class="btn ghost small" id="all-class">우리 반 다 같이 찍어요</button></div>
+<p class="err" id="info-err"></p>
+<div class="spacer"></div>
+<button class="btn" id="info-next">다음</button>
+</section>
+
+<!-- 질문 카드 -->
+<section class="screen" id="s-card">
+<style>
+.qcard{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:20px;text-align:left;font:inherit;color:inherit;cursor:pointer;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center}
+.qcard .ic{font-size:44px}
+.qcard b{font-family:Jua,sans-serif;font-weight:400;font-size:24px;line-height:1.25;display:block}
+.qcard small{color:var(--soft)}
+.qlist{display:grid;gap:12px}
+</style>
+<div class="top"><button class="btn ghost back" data-go="s-info">← 뒤로</button></div>
+<h2>어떤 이야기를 할까요?</h2>
+<p class="sub">카드 하나를 골라요. 다른 질문은 또 찍어도 돼요.</p>
+<div class="qlist" id="qlist"></div>
+</section>
+
+<!-- 촬영 -->
+<section class="screen" id="s-cam">
+<style>
+.stage{position:relative;flex:1;min-height:52vh;border-radius:24px;overflow:hidden;background:#2b1b12;box-shadow:var(--shadow)}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.qbar{position:absolute;left:12px;right:12px;top:12px;background:rgba(255,250,242,.93);border-radius:16px;padding:10px 14px;font-family:Jua,sans-serif;font-size:clamp(20px,3.6vw,28px);line-height:1.25;text-align:center}
+.count{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-family:Jua,sans-serif;font-size:min(40vw,220px);color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.4)}
+.rec{position:absolute;left:12px;right:12px;bottom:12px;display:none;align-items:center;gap:12px;background:rgba(43,27,18,.7);border-radius:14px;padding:10px 14px;color:#fff;font-weight:800}
+.dot{width:14px;height:14px;border-radius:50%;background:#ff4d40;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.bar{flex:1;height:10px;border-radius:6px;background:rgba(255,255,255,.25);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.native{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-align:center;padding:20px}
+.native input{display:none}
+.camctl{margin-top:14px}
+</style>
+<div class="top"><button class="btn ghost back" id="cam-back">← 질문 다시 고르기</button></div>
+<div class="stage">
+  <video id="preview" playsinline muted autoplay></video>
+  <div class="qbar" id="cam-q"></div>
+  <div class="count" id="count"></div>
+  <div class="rec" id="rec"><span class="dot"></span><span id="rec-left">10</span>초<div class="bar"><i id="rec-bar"></i></div></div>
+  <div class="native" id="native">
+    <p>이 기기에서는 카메라 앱으로 찍어요.<br><b id="native-sec"></b>초 안으로 짧게 찍어 주세요.</p>
+    <label class="btn">카메라 열기<input type="file" id="nativefile" accept="video/*" capture="user"></label>
+  </div>
+</div>
+<p class="err" id="cam-err"></p>
+<div class="row camctl">
+  <button class="btn" id="rec-start">🎬 촬영 시작</button>
+  <button class="btn green" id="rec-stop" style="display:none">다 말했어요 (끝내기)</button>
+</div>
+</section>
+
+<!-- 다시 보기 -->
+<section class="screen" id="s-review">
+<style>
+.player{flex:1;min-height:50vh;border-radius:24px;overflow:hidden;background:#2b1b12;box-shadow:var(--shadow);position:relative}
+.player video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+</style>
+<h2>잘 찍혔나요?</h2>
+<p class="sub">한 번 보고, 마음에 들면 보내요.</p>
+<div class="player"><video id="playback" playsinline controls></video></div>
+<p class="err" id="rev-err"></p>
+<div class="row">
+  <button class="btn ghost" id="retake">다시 찍기</button>
+  <button class="btn" id="send">💌 보내기</button>
+</div>
+</section>
+
+<!-- 보내는 중 -->
+<section class="screen" id="s-send">
+<style>
+.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px}
+.spin{width:90px;height:90px;border-radius:50%;border:10px solid var(--line);border-top-color:var(--red);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+<div class="mid">
+  <div class="spin" id="spin"></div>
+  <h2 id="send-msg">우체통에 넣는 중…</h2>
+  <p class="sub" id="send-sub">화면을 끄지 말고 잠깐만 기다려요.</p>
+  <div class="row" id="send-fail" style="display:none;width:min(100%,480px)">
+    <button class="btn ghost" id="send-cancel">처음으로</button>
+    <button class="btn" id="send-retry">다시 보내기</button>
+  </div>
+</div>
+</section>
+
+<!-- 완료 -->
+<section class="screen" id="s-done">
+<style>
+.stamp{width:min(300px,72vw);aspect-ratio:1;border-radius:50%;border:8px double var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--red);transform:rotate(-8deg);background:#fff8f0;box-shadow:var(--shadow)}
+.stamp b{font-family:Jua,sans-serif;font-weight:400;font-size:clamp(34px,8vw,48px);line-height:1}
+.stamp span{font-weight:800;margin-top:8px}
+@keyframes pop{0%{transform:scale(.4) rotate(-30deg);opacity:0}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+.stamp{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@media (prefers-reduced-motion:reduce){.stamp{animation:none}}
+</style>
+<div class="mid">
+  <div class="stamp"><span>🎄 졸업 영상 우체국</span><b>참여 완료</b><span id="stamp-who"></span><span id="stamp-date" style="font-size:14px"></span></div>
+  <h2>영상 편지가 도착했어요!</h2>
+  <p class="sub">이 화면을 부스 선생님께 보여 주고 스티커를 받아요.</p>
+  <div class="row" style="width:min(100%,520px)">
+    <button class="btn ghost" id="again">다른 질문도 찍기</button>
+    <button class="btn" id="done-home">처음으로 (<span id="done-left">30</span>)</button>
+  </div>
+</div>
+</section>
+
+<!-- 설정 -->
+<section class="screen" id="s-setup">
+<div class="top"><button class="btn ghost back" data-go="s-start">← 처음으로</button></div>
+<h2>서버 주소 설정</h2>
+<p class="sub">구글 Apps Script 웹 앱 주소(…/exec)를 넣어요. 이 기기에만 저장돼요.</p>
+<input class="t" id="api-in" placeholder="https://script.google.com/macros/s/…/exec">
+<p class="err" id="api-err"></p>
+<div class="row"><button class="btn" id="api-save">저장하고 연결 확인</button></div>
+</section>
+
+<!-- 관리 -->
+<section class="screen" id="s-admin">
+<style>
+.pinbox{max-width:360px}
+.stat{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.stat div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 16px}
+.stat b{font-family:Jua,sans-serif;font-weight:400;font-size:30px;display:block;line-height:1.1}
+.cls{margin-bottom:12px}
+.cls h3{margin:0 0 6px;font-size:16px}
+.who{display:inline-block;margin:0 6px 6px 0;padding:4px 10px;border-radius:10px;font-size:14px;font-weight:600;background:#f1e3cf}
+.who.ok{background:var(--green);color:#fff}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.filters select{font:inherit;font-size:16px;padding:10px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);min-height:44px}
+.item{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.item.ex{opacity:.45}
+.item .m{font-size:14px;color:var(--soft)}
+.item .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tg{border:2px solid var(--line);background:#fff;border-radius:12px;min-width:44px;min-height:44px;font-size:20px;cursor:pointer}
+.tg.on{background:#fff1c9;border-color:var(--gold)}
+.tg.exon{background:#f6d2cd;border-color:var(--red)}
+a.open{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;background:var(--green);color:#fff;text-decoration:none;font-weight:800;font-size:15px}
+details{margin:8px 0 16px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+</style>
+<div class="top"><button class="btn ghost back" data-go="s-start">← 처음으로</button><span class="spacer"></span><button class="btn ghost small" id="adm-refresh" style="display:none">새로고침</button></div>
+<h2>선생님 관리 화면</h2>
+<div id="adm-lock" class="pinbox">
+  <p class="sub">관리 PIN을 넣어요. (기록 시트의 ‘설정’ 탭에서 바꿀 수 있어요)</p>
+  <input class="t" id="pin" type="password" inputmode="numeric" placeholder="PIN">
+  <p class="err" id="pin-err"></p>
+  <div class="row"><button class="btn" id="pin-ok">열기</button><button class="btn ghost" id="to-setup">서버 주소 설정</button></div>
+</div>
+<div id="adm-body" style="display:none">
+  <div class="stat" id="stat"></div>
+  <details open><summary>졸업생 참여 현황</summary><div id="roster"></div></details>
+  <div class="filters">
+    <select id="fl-role"><option value="">전체</option><option>졸업생</option><option>후배</option><option>선생님</option></select>
+    <select id="fl-q"><option value="">모든 질문</option></select>
+    <select id="fl-star"><option value="">⭐ 상관없이</option><option value="Y">⭐만</option><option value="N">⭐ 아직</option></select>
+  </div>
+  <p class="err" id="adm-err"></p>
+  <div id="items"></div>
+</div>
+</section>
+
+<script>
+{
+/* ====== 설정 ====== */
+const CONFIG = {
+  API_URL: 'https://script.google.com/macros/s/AKfycbwO4_E5FEvLuiRxKAxDSpiznKlZtGKUwkt1xfOj73se8-oukAaNqogQozhNg-DD8h1F/exec',            // ← Apps Script 웹 앱 주소(…/exec)를 여기에 넣으면 모든 기기에서 바로 작동해요
+  CLASSES: {1:2,2:2,3:3,4:2,5:2,6:2},
+  BITRATE: 2500000,       // 영상 화질(낮출수록 파일이 작아져요)
+  MAX_MB: 45,
+  HOME_AFTER: 30
+};
+const Q = {
+  졸업생: [
+    {id:'G1',ic:'📸',sec:10,text:'6년 동안 가장 기억에 남는 순간은?'},
+    {id:'G2',ic:'🏫',sec:10,text:'우리 학교에서 제일 좋아하는 장소는?'},
+    {id:'G3',ic:'💬',sec:10,text:'6학년을 한 단어로 말하면?'},
+    {id:'G4',ic:'🎒',sec:10,text:'중학생이 되면 제일 먼저 하고 싶은 것은?'},
+    {id:'G5',ic:'🔭',sec:10,text:'10년 뒤 나는 뭐 하고 있을까?'},
+    {id:'G6',ic:'💌',sec:30,text:'고마운 선생님께 한마디'},
+    {id:'G7',ic:'🍯',sec:30,text:'후배들에게 주는 학교생활 꿀팁'}
+  ],
+  후배: [
+    {id:'J1',ic:'🌟',sec:20,text:'기억에 남는 6학년 형·누나·언니·오빠는?'},
+    {id:'J2',ic:'🎒',sec:10,text:'중학교 가서도 ○○하세요!'},
+    {id:'J3',ic:'💌',sec:30,text:'6학년 형·언니들에게 하고 싶은 말'}
+  ],
+  저학년: [
+    {id:'L1',ic:'🙏',sec:10,text:'6학년 형·언니에게 “고마워요!” 해 주세요'},
+    {id:'L2',ic:'🌱',sec:15,text:'6학년 형·언니가 중학교 가서 뭐 했으면 좋겠어요?'},
+    {id:'L3',ic:'🎉',sec:10,text:'다 같이 큰 소리로 “졸업 축하해요!”'}
+  ],
+  선생님: [
+    {id:'T1',ic:'🍎',sec:60,text:'졸업생들에게 보내는 편지 (자유롭게)'}
+  ]
+};
+
+/* ====== 도구 ====== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+};
+(function(){ const p = new URLSearchParams(location.search).get('api'); if (p) store.set('gv_api', p); })();
+const api = () => CONFIG.API_URL || store.get('gv_api') || '';
+
+async function post(payload){
+  if (!api()) throw new Error('서버 주소가 설정되지 않았어요.');
+  const r = await fetch(api(), {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload), redirect:'follow'});
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || '서버 오류');
+  return j;
+}
+
+let st = {};
+let stream = null, rec = null, chunks = [], timer = null, homeTimer = null, useNative = false;
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  if (id !== 's-cam' && id !== 's-review') stopCam();
+  if (id !== 's-done') clearInterval(homeTimer);
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => show(b.dataset.go)));
+
+function reset(){
+  st = {role:'', grade:'', cls:'', name:'', q:null, blob:null, mime:'', dur:0};
+  $('name').value = '';
+}
+
+/* ====== 시작 / 역할 ====== */
+$('go-start').addEventListener('click', () => {
+  reset();
+  if (!api()) { show('s-setup'); return; }
+  show('s-role');
+});
+document.querySelectorAll('[data-role]').forEach(b => b.addEventListener('click', () => {
+  st.role = b.dataset.role; st.grade=''; st.cls='';
+  setupInfo(); show('s-info');
+}));
+
+function chips(el, items, cur, onPick){
+  el.innerHTML = items.map(v => `<button class="chip${String(v.v)===String(cur)?' sel':''}" data-v="${esc(v.v)}">${esc(v.t)}</button>`).join('');
+  el.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => { onPick(c.dataset.v); }));
+}
+function setupInfo(){
+  $('info-err').textContent = '';
+  const r = st.role;
+  $('info-title').textContent = r === '졸업생' ? '졸업생 친구, 반과 이름을 알려 주세요' : r === '후배' ? '몇 학년 몇 반이에요?' : '선생님 성함을 알려 주세요';
+  $('f-grade').style.display = r === '후배' ? '' : 'none';
+  $('f-cls').style.display = r === '선생님' ? 'none' : '';
+  $('f-group').style.display = r === '후배' ? '' : 'none';
+  if (r === '졸업생') st.grade = '6';
+  if (r === '선생님') { st.grade=''; st.cls=''; }
+  drawChips();
+}
+function drawChips(){
+  chips($('grades'), [1,2,3,4,5].map(g => ({v:g, t:g+'학년'})), st.grade, v => { st.grade=v; st.cls=''; drawChips(); });
+  const n = CONFIG.CLASSES[st.grade] || 0;
+  const list = Array.from({length:n}, (_,i) => ({v:i+1, t:(i+1)+'반'}));
+  $('classes').innerHTML = '';
+  if (n) chips($('classes'), list, st.cls, v => { st.cls=v; drawChips(); });
+  else $('classes').innerHTML = '<span class="sub">학년을 먼저 골라요</span>';
+}
+$('all-class').addEventListener('click', () => { $('name').value = '반 전체'; });
+$('info-next').addEventListener('click', () => {
+  const name = $('name').value.trim();
+  if (st.role !== '선생님' && (!st.grade || !st.cls)) { $('info-err').textContent = '학년과 반을 골라 주세요.'; return; }
+  if (!name) { $('info-err').textContent = '이름을 적어 주세요.'; return; }
+  st.name = name;
+  drawCards(); show('s-card');
+});
+
+/* ====== 질문 카드 ====== */
+function cardSet(){
+  if (st.role === '후배') return (+st.grade <= 2) ? Q.저학년 : Q.후배;
+  return Q[st.role] || [];
+}
+function speak(text){
+  try{
+    if (!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text.replace(/[“”○]/g,''));
+    u.lang = 'ko-KR'; u.rate = 0.9; speechSynthesis.speak(u);
+  }catch(e){}
+}
+function drawCards(){
+  const little = st.role === '후배' && +st.grade <= 2;
+  const set = cardSet();
+  $('qlist').innerHTML = set.map((q,i) => `<button class="qcard" data-i="${i}"><span class="ic">${q.ic}</span><span><b>${esc(q.text)}</b><small>${q.sec}초 동안 말해요${little?' · 🔊 눌러서 듣기':''}</small></span></button>`).join('');
+  $('qlist').querySelectorAll('.qcard').forEach(b => b.addEventListener('click', () => {
+    const q = set[+b.dataset.i];
+    if (little && st._heard !== q.id) { st._heard = q.id; speak(q.text); b.querySelector('small').textContent = '한 번 더 누르면 촬영해요 🎬'; return; }
+    st.q = q; openCam();
+  }));
+}
+
+/* ====== 촬영 ====== */
+function pickMime(){
+  if (!window.MediaRecorder) return null;
+  const c = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+  for (const t of c) { try{ if (MediaRecorder.isTypeSupported(t)) return t; }catch(e){} }
+  return '';
+}
+function stopCam(){
+  clearInterval(timer);
+  try{ if (rec && rec.state !== 'inactive') { rec.onstop = null; rec.stop(); } }catch(e){}
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  $('preview').srcObject = null;
+}
+async function openCam(){
+  show('s-cam');
+  $('cam-q').textContent = st.q.text;
+  $('cam-err').textContent = '';
+  $('count').style.display = 'none'; $('rec').style.display = 'none';
+  $('rec-start').style.display = ''; $('rec-stop').style.display = 'none';
+  $('native').style.display = 'none';
+  useNative = false;
+  const mime = pickMime();
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || mime === null) return goNative();
+  try{
+    stream = await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:'user', width:{ideal:1280}, height:{ideal:720}},
+      audio:{echoCancellation:true, noiseSuppression:true}
+    });
+    $('preview').srcObject = stream;
+    await $('preview').play().catch(()=>{});
+  }catch(e){
+    goNative();
+    $('cam-err').textContent = '카메라를 쓸 수 없어서 카메라 앱으로 찍어요. (카메라 권한을 확인해 주세요)';
+  }
+}
+function goNative(){
+  useNative = true;
+  $('native').style.display = 'flex';
+  $('native-sec').textContent = st.q.sec;
+  $('rec-start').style.display = 'none';
+}
+$('nativefile').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  st.blob = f; st.mime = f.type || 'video/mp4'; st.dur = 0;
+  toReview();
+});
+$('cam-back').addEventListener('click', () => { drawCards(); show('s-card'); });
+
+$('rec-start').addEventListener('click', () => {
+  if (!stream) return;
+  $('rec-start').style.display = 'none';
+  let n = 3;
+  const cd = $('count');
+  cd.style.display = 'flex'; cd.textContent = n;
+  timer = setInterval(() => {
+    n--;
+    if (n > 0) { cd.textContent = n; return; }
+    clearInterval(timer); cd.style.display = 'none';
+    startRec();
+  }, 1000);
+});
+function startRec(){
+  const mime = pickMime();
+  chunks = [];
+  try{
+    rec = new MediaRecorder(stream, Object.assign({videoBitsPerSecond: CONFIG.BITRATE, audioBitsPerSecond: 128000}, mime ? {mimeType: mime} : {}));
+  }catch(e){
+    try{ rec = new MediaRecorder(stream); }catch(e2){ $('cam-err').textContent = '녹화를 시작할 수 없어요.'; goNative(); return; }
+  }
+  rec.ondataavailable = ev => { if (ev.data && ev.data.size) chunks.push(ev.data); };
+  const t0 = Date.now();
+  rec.onstop = () => {
+    clearInterval(timer);
+    st.mime = (rec.mimeType || mime || 'video/webm');
+    st.blob = new Blob(chunks, {type: st.mime});
+    st.dur = Math.round((Date.now() - t0) / 1000);
+    toReview();
+  };
+  rec.start(1000);
+  const total = st.q.sec;
+  $('rec').style.display = 'flex'; $('rec-stop').style.display = '';
+  $('rec-left').textContent = total; $('rec-bar').style.width = '0';
+  timer = setInterval(() => {
+    const s = (Date.now() - t0) / 1000;
+    $('rec-left').textContent = Math.max(0, Math.ceil(total - s));
+    $('rec-bar').style.width = Math.min(100, s / total * 100) + '%';
+    if (s >= total + 0.5) finishRec();
+  }, 200);
+}
+function finishRec(){
+  clearInterval(timer);
+  $('rec-stop').style.display = 'none';
+  try{ if (rec && rec.state !== 'inactive') rec.stop(); }catch(e){}
+}
+$('rec-stop').addEventListener('click', finishRec);
+
+/* ====== 다시 보기 / 보내기 ====== */
+function toReview(){
+  const v = $('playback');
+  if (v.src) URL.revokeObjectURL(v.src);
+  v.src = URL.createObjectURL(st.blob);
+  v.onloadedmetadata = () => { if (!st.dur && isFinite(v.duration)) st.dur = Math.round(v.duration); };
+  const mb = st.blob.size / 1048576;
+  $('rev-err').textContent = mb > CONFIG.MAX_MB ? `영상이 너무 커요(${mb.toFixed(0)}MB). 더 짧게 다시 찍어 주세요.` : '';
+  $('send').disabled = mb > CONFIG.MAX_MB;
+  show('s-review');
+}
+$('retake').addEventListener('click', () => openCam());
+
+function toB64(blob){
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(String(r.result).split(',')[1] || '');
+    r.onerror = () => rej(new Error('파일을 읽지 못했어요.'));
+    r.readAsDataURL(blob);
+  });
+}
+async function send(){
+  show('s-send');
+  $('spin').style.display = ''; $('send-fail').style.display = 'none';
+  $('send-msg').textContent = '우체통에 넣는 중…';
+  $('send-sub').textContent = '화면을 끄지 말고 잠깐만 기다려요.';
+  try{
+    const data = await toB64(st.blob);
+    await post({action:'upload', role:st.role, grade:st.grade, cls:st.cls, name:st.name,
+      qid:st.q.id, qtext:st.q.text, dur:st.dur, mime:st.mime.split(';')[0], data});
+    done();
+  }catch(e){
+    $('spin').style.display = 'none';
+    $('send-msg').textContent = '앗, 보내지 못했어요';
+    $('send-sub').textContent = (e && e.message ? e.message : '') + ' 인터넷을 확인하고 다시 보내 주세요.';
+    $('send-fail').style.display = 'flex';
+  }
+}
+$('send').addEventListener('click', send);
+$('send-retry').addEventListener('click', send);
+$('send-cancel').addEventListener('click', () => { reset(); show('s-start'); });
+
+function done(){
+  show('s-done');
+  const who = st.role === '선생님' ? st.name + ' 선생님' : `${st.grade}-${st.cls} ${st.name}`;
+  $('stamp-who').textContent = who;
+  const d = new Date();
+  $('stamp-date').textContent = `${d.getMonth()+1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  let left = CONFIG.HOME_AFTER;
+  $('done-left').textContent = left;
+  clearInterval(homeTimer);
+  homeTimer = setInterval(() => {
+    left--; $('done-left').textContent = left;
+    if (left <= 0) { clearInterval(homeTimer); reset(); show('s-start'); }
+  }, 1000);
+}
+$('done-home').addEventListener('click', () => { reset(); show('s-start'); });
+$('again').addEventListener('click', () => { st.q = null; st.blob = null; drawCards(); show('s-card'); });
+
+/* ====== 서버 설정 ====== */
+$('api-in').value = api();
+$('api-save').addEventListener('click', async () => {
+  const v = $('api-in').value.trim();
+  if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(v)) { $('api-err').textContent = 'script.google.com 으로 시작하는 주소를 넣어 주세요.'; return; }
+  store.set('gv_api', v);
+  if (!CONFIG.API_URL) CONFIG.API_URL = v;
+  $('api-err').textContent = '연결 확인 중…';
+  try{ await post({action:'ping'}); $('api-err').textContent = '연결됐어요! 처음 화면으로 돌아가요.'; setTimeout(() => show('s-start'), 900); }
+  catch(e){ $('api-err').textContent = '연결 실패: ' + e.message; }
+});
+
+/* ====== 관리 화면 ====== */
+let adm = {pin:'', rows:[], roster:[]};
+$('go-admin').addEventListener('click', () => {
+  $('adm-lock').style.display = adm.pin ? 'none' : '';
+  $('adm-body').style.display = adm.pin ? '' : 'none';
+  $('adm-refresh').style.display = adm.pin ? '' : 'none';
+  show('s-admin');
+});
+$('to-setup').addEventListener('click', () => show('s-setup'));
+$('pin-ok').addEventListener('click', () => loadAdmin($('pin').value.trim()));
+$('pin').addEventListener('keydown', e => { if (e.key === 'Enter') loadAdmin($('pin').value.trim()); });
+$('adm-refresh').addEventListener('click', () => loadAdmin(adm.pin));
+
+async function loadAdmin(pin){
+  $('pin-err').textContent = '불러오는 중…';
+  try{
+    const j = await post({action:'list', pin});
+    adm = {pin, rows:j.rows || [], roster:j.roster || []};
+    $('pin-err').textContent = '';
+    $('adm-lock').style.display = 'none'; $('adm-body').style.display = ''; $('adm-refresh').style.display = '';
+    const qs = [...new Map(adm.rows.map(r => [r.qid, r.qtext])).entries()].sort();
+    const cur = $('fl-q').value;
+    $('fl-q').innerHTML = '<option value="">모든 질문</option>' + qs.map(([id,t]) => `<option value="${esc(id)}">${esc(id)} ${esc(t)}</option>`).join('');
+    $('fl-q').value = cur;
+    drawAdmin();
+  }catch(e){ $('pin-err').textContent = e.message; }
+}
+['fl-role','fl-q','fl-star'].forEach(id => $(id).addEventListener('change', drawAdmin));
+
+function drawAdmin(){
+  const rows = adm.rows;
+  const grads = rows.filter(r => r.role === '졸업생' && !r.exclude);
+  const key = (c,n) => String(c).trim() + '|' + String(n).replace(/\s/g,'');
+  const done = new Set(grads.map(r => key(r.cls, r.name)));
+  const total = adm.roster.length;
+  const doneCnt = adm.roster.filter(p => done.has(key(p.cls, p.name))).length;
+  $('stat').innerHTML = [
+    ['전체 영상', rows.length],
+    ['졸업생 참여', total ? `${doneCnt}/${total}` : grads.length],
+    ['후배', rows.filter(r => r.role==='후배').length],
+    ['선생님', rows.filter(r => r.role==='선생님').length],
+    ['⭐ 고른 영상', rows.filter(r => r.star).length]
+  ].map(([t,v]) => `<div><b>${esc(v)}</b>${esc(t)}</div>`).join('');
+
+  if (!total) $('roster').innerHTML = '<p class="sub">기록 시트의 ‘졸업생명단’ 탭에 반·이름을 넣으면 누가 아직 안 찍었는지 보여요.</p>';
+  else {
+    const by = {};
+    adm.roster.forEach(p => { (by[p.cls] = by[p.cls] || []).push(p); });
+    $('roster').innerHTML = Object.keys(by).sort().map(c =>
+      `<div class="cls"><h3>6학년 ${esc(c)}반 (${by[c].filter(p=>done.has(key(p.cls,p.name))).length}/${by[c].length})</h3>` +
+      by[c].map(p => `<span class="who${done.has(key(p.cls,p.name))?' ok':''}">${esc(p.name)}</span>`).join('') + '</div>').join('');
+  }
+
+  const fr = $('fl-role').value, fq = $('fl-q').value, fs = $('fl-star').value;
+  const list = rows.filter(r => (!fr || r.role === fr) && (!fq || r.qid === fq) && (!fs || (fs === 'Y' ? r.star : !r.star))).reverse();
+  $('items').innerHTML = list.length ? list.map(r => {
+    const who = r.role === '선생님' ? r.name + ' 선생님' : `${r.grade}-${r.cls} ${r.name}`;
+    return `<div class="item${r.exclude?' ex':''}">
+      <div><b>${esc(who)}</b> <span class="m">· ${esc(r.role)} · ${esc(r.time)} · ${esc(r.dur)}초</span><div class="m">${esc(r.qid)} ${esc(r.qtext)}</div></div>
+      <div class="acts">
+        <a class="open" href="${esc(r.url)}" target="_blank" rel="noopener">보기</a>
+        <button class="tg${r.star?' on':''}" data-id="${esc(r.fileId)}" data-f="star" aria-label="별표">⭐</button>
+        <button class="tg${r.exclude?' exon':''}" data-id="${esc(r.fileId)}" data-f="exclude" aria-label="제외">🚫</button>
+      </div></div>`;
+  }).join('') : '<p class="sub">아직 영상이 없어요.</p>';
+  $('items').querySelectorAll('.tg').forEach(b => b.addEventListener('click', () => mark(b.dataset.id, b.dataset.f)));
+}
+async function mark(fileId, field){
+  const r = adm.rows.find(x => x.fileId === fileId);
+  if (!r) return;
+  const v = !r[field];
+  r[field] = v; drawAdmin();
+  try{ await post({action:'mark', pin:adm.pin, fileId, field, value:v}); }
+  catch(e){ r[field] = !v; drawAdmin(); alertBox('저장하지 못했어요: ' + e.message); }
+}
+function alertBox(msg){ $('adm-err').textContent = msg; setTimeout(() => { $('adm-err').textContent = ''; }, 4000); }
+
+reset();
+}
+</script>
+</body>
+</html>
