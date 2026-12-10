@@ -84,6 +84,7 @@ input.t:focus{outline:3px solid var(--gold);outline-offset:1px}
   <button class="btn" id="go-start">시작하기</button>
 </div>
 <button class="adminlink" id="go-admin">선생님 관리 화면</button>
+<p style="text-align:center;font-size:12px;color:#b59a85;margin:0">버전 3</p>
 </section>
 
 <!-- 누구예요 -->
@@ -540,7 +541,7 @@ async function send(){
   }catch(e){
     $('spin').style.display = 'none';
     $('send-msg').textContent = '앗, 보내지 못했어요';
-    $('send-sub').textContent = (e && e.message ? e.message : '') + ' 인터넷을 확인하고 다시 보내 주세요.';
+    $('send-sub').textContent = (e && e.message ? e.message : '') + ' 인터넷을 확인하고 다시 보내 주세요. [v3 · ' + st.mime + ' · ' + (st.blob ? (st.blob.size/1048576).toFixed(1) : 0) + 'MB]';
     $('send-fail').style.display = 'flex';
   }
 }
